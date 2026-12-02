@@ -1,0 +1,237 @@
+---
+import IsolatedAdvisory from '../../../layouts/IsolatedAdvisory.astro';
+import { OWNER, href } from '../../../consts';
+import { STRIPE_MCP_REVIEW_URL } from '../../../config/b2b-mcp-review';
+
+const title = 'MCP Server Security & Architecture Review — Fixed-Price 7-Axis Audit (€490)';
+const description =
+  'Fixed-price €490 point-in-time static and protocol security review for production Model Context Protocol (MCP) servers. Delivered within 48 hours with merge-ready remediation diffs and one verification pass. B2B legal entities only.';
+
+const sampleHref = href('/b2b/mcp-security-review/sample-eu-us-opendata-mcp/');
+const billingNotice =
+  '€490 fixed price (VAT not applicable, art. 293 B CGI / reverse charge where applicable) — B2B compliant invoice issued automatically.';
+
+const axes = [
+  {
+    num: '01',
+    title: 'OS & Tool Execution Boundaries',
+    desc: 'Static review of every tool handler for command or shell injection, dynamic evaluation, path traversal, arbitrary filesystem reads/writes, and accidental environment or secret leakage across process boundaries.',
+    checks: 'subprocess / exec / eval · path canonicalization · secret isolation · least-privilege runtime scopes',
+  },
+  {
+    num: '02',
+    title: 'Outbound SSRF & Query Injection',
+    desc: 'Verification of upstream destination allowlists, DNS and IP-literal SSRF controls, TLS and redirect downgrade enforcement, plus operator injection in SQL, Lucene, GraphQL, or upstream filter DSLs.',
+    checks: 'origin allowlisting · https -> http redirect blocking · parameterized queries · DSL escaping',
+  },
+  {
+    num: '03',
+    title: 'Memory, Decompression & Context-Window DoS',
+    desc: 'Inspection of network and framing bounds: socket timeouts, maximum HTTP response size, streaming gzip/deflate decompression ceilings, stdin line caps, and response pagination protecting the host LLM context window.',
+    checks: 'CWE-400 / CWE-409 · bounded stream reads · decompression ceilings · context size caps',
+  },
+  {
+    num: '04',
+    title: 'Indirect Prompt Injection & Tool Annotations',
+    desc: 'Audit of untrusted third-party text returned into model context: HTML/Markdown sanitization order, Unicode bidirectional/control stripping, URL scheme validation, and MCP tool annotations signaling trust boundaries.',
+    checks: 'OWASP LLM01 · readOnlyHint / destructiveHint / openWorldHint · URL scheme validation · field caps',
+  },
+  {
+    num: '05',
+    title: 'JSON-RPC 2.0 & Streamable HTTP Origin / OAuth 2.1',
+    desc: 'Protocol robustness against malformed or non-object JSON-RPC payloads, clean error handling without stack-trace leaks, plus Streamable HTTP Origin validation (DNS rebinding), session lifecycle, and OAuth 2.1 / RFC 9728 metadata checks.',
+    checks: 'JSON-RPC 2.0 schema validation · Streamable HTTP Origin · session binding · OAuth 2.1 / RFC 9728',
+  },
+  {
+    num: '06',
+    title: 'OCI Container & Runtime Hardening',
+    desc: 'Inspection of Dockerfiles and published OCI manifests for non-root UID/GID execution, immutable @sha256 base image digest pinning, read-only filesystem readiness, and minimal package surface.',
+    checks: 'CWE-250 · non-root USER · @sha256 digest pinning · minimal runtime surface',
+  },
+  {
+    num: '07',
+    title: 'CI/CD & Registry OIDC Supply Chain',
+    desc: 'Review of GitHub Actions and release pipelines for least-privilege GITHUB_TOKEN scopes, full 40-char commit SHA action pinning, safe ref/tag interpolation under id-token: write, and Official MCP Registry OIDC integrity.',
+    checks: 'CWE-829 · SLSA L2 · SHA-pinned Actions · id-token: write isolation · artifact provenance',
+  },
+];
+
+const workflow = [
+  {
+    title: 'Checkout & Repository Intake',
+    detail:
+      'Complete payment and enter your company billing details, repository URL (public or private collaborator access), transport type, and target branch directly in the Stripe checkout form. No scheduling call required.',
+  },
+  {
+    title: '7-Axis Static & Protocol Audit',
+    detail:
+      'Line-by-line review of source code, dependency manifests, container definitions, and CI/CD workflows, paired with deterministic offline JSON-RPC and parser validation. Zero intrusive traffic against live upstream APIs.',
+  },
+  {
+    title: 'Report & Merge-Ready Diffs Within 48 Hours',
+    detail:
+      'You receive a structured technical report citing exact files, line ranges, CWE/OWASP classifications, verified PASS controls, and drop-in unified diffs or pull requests ready for engineering review.',
+  },
+  {
+    title: 'One Verification Pass Included',
+    detail:
+      'Once your team applies the fixes (within 14 days of delivery), one focused verification pass confirms closure of each reported finding on the updated commit or pull request.',
+  },
+];
+---
+
+<IsolatedAdvisory title={title} description={description} tocLabel="Review overview">
+  <Fragment slot="toc">
+    <div>
+      <a class="toc-name" href="#top">{OWNER}</a>
+      <p class="toc-role">Independent Cloud, AppSec &amp; AI Agent Security Architect</p>
+    </div>
+    <ul class="toc-list">
+      <li><a href="#axes"><span>7-Axis Audit Scope</span></a></li>
+      <li><a href="#sample"><span>Sample Audit Report</span></a></li>
+      <li><a href="#workflow"><span>Deliverables &amp; Workflow</span></a></li>
+      <li><a href="#terms"><span>Contractual Scope</span></a></li>
+      <li><a href="#order"><span>Order Review</span></a></li>
+    </ul>
+    <div class="toc-cta">
+      <a class="btn btn-sm" href={STRIPE_MCP_REVIEW_URL} rel="noopener noreferrer">Order Review (€490)</a>
+      <p>Fixed price · 48h delivery · B2B only</p>
+    </div>
+  </Fragment>
+
+  <section id="top" class="advisory-head" aria-labelledby="offer-title">
+    <p class="eyebrow">B2B Technical Security Advisory · Fixed Scope</p>
+    <h1 id="offer-title" class="t-h1">
+      MCP Server Security &amp; Architecture Review — Fixed-Price 7-Axis Audit (€490)
+    </h1>
+    <p class="t-lead advisory-lead">
+      A line-by-line static and protocol security review of your Model Context Protocol server, delivered within 48 hours with CWE-mapped findings, merge-ready remediation diffs, and one verification pass.
+    </p>
+
+    <div class="cta-group">
+      <div class="cta-row">
+        <a class="btn" href={STRIPE_MCP_REVIEW_URL} rel="noopener noreferrer">Order Fixed-Price Audit (€490)</a>
+        <a class="link-quiet" href={sampleHref}>Inspect the full sample audit report</a>
+      </div>
+      <p class="cta-legal">{billingNotice}</p>
+    </div>
+
+    <dl class="facts panel hero-facts">
+      <dt>Format</dt>
+      <dd>Point-in-time static &amp; protocol security review, delivered as-is</dd>
+      <dt>Turnaround</dt>
+      <dd>48 hours from confirmed checkout and repository access</dd>
+      <dt>Deliverables</dt>
+      <dd>Written audit report, merge-ready remediation diffs/PRs, and 1 verification pass</dd>
+      <dt>Stacks</dt>
+      <dd>Python, TypeScript/Node.js, Go, or Rust · <code>stdio</code> or Streamable HTTP</dd>
+      <dt>Eligibility</dt>
+      <dd>B2B legal entities only · no recurring retainer or continuous SLA</dd>
+    </dl>
+  </section>
+
+  <section id="axes" class="section" aria-labelledby="axes-title">
+    <div class="section-head">
+      <h2 id="axes-title" class="t-h2">The 7-Axis MCP Security Audit</h2>
+      <p>
+        Every engagement inspects the full repository tree—tool handlers, transport framing, container image, and CI/CD release pipeline—against seven MCP-specific threat domains.
+      </p>
+    </div>
+    <ol class="axes-grid">
+      {
+        axes.map((axis) => (
+          <li class="axis-card">
+            <div class="axis-header">
+              <span class="axis-num">AXIS {axis.num}</span>
+              <h3 class="axis-title">{axis.title}</h3>
+            </div>
+            <p class="axis-desc">{axis.desc}</p>
+            <p class="axis-tags">{axis.checks}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section id="sample" class="section" aria-labelledby="sample-title">
+    <div class="section-head">
+      <h2 id="sample-title" class="t-h2">Full Sample Deliverable</h2>
+      <p>
+        Before ordering, inspect a complete reference review run on a production MCP server published to the Official MCP Registry: <code>yannabadie/eu-us-opendata-mcp</code> (<code>v1.1.1</code>, commit <code>3eaeda39</code>).
+      </p>
+    </div>
+
+    <div class="panel cta-panel">
+      <div>
+        <h3 class="t-h3">Sample Report: eu-us-opendata-mcp (v1.1.1)</h3>
+        <p class="mt-2 text-ink-2 measure">
+          Documents 6 concrete findings (3 Medium, 3 Low) across decompression bounds, GitHub Actions OIDC tag interpolation, indirect prompt injection and HTML sanitization order, root OCI execution, Lucene DSL operator injection, and JSON-RPC type confusion—plus unified remediation diffs and 5 verified PASS controls.
+        </p>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href={sampleHref}>Read the Sample Audit Report</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" class="section" aria-labelledby="workflow-title">
+    <div class="section-head">
+      <h2 id="workflow-title" class="t-h2">Deliverables &amp; 48-Hour Workflow</h2>
+      <p>Asynchronous engineering intake and delivery designed to keep remediation fast and verifiable.</p>
+    </div>
+    <ol class="steps">
+      {
+        workflow.map((step) => (
+          <li>
+            <h3 class="step-title">{step.title}</h3>
+            <p class="step-detail">{step.detail}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section id="terms" class="section" aria-labelledby="terms-title">
+    <div class="section-head">
+      <h2 id="terms-title" class="t-h2">Contractual Scope &amp; Boundaries</h2>
+      <p>Clear fixed-scope terms so engineering and procurement teams know exactly what is covered.</p>
+    </div>
+    <div class="scope-grid">
+      <article class="scope-card">
+        <h3 class="t-h3">Included in Fixed Scope</h3>
+        <ul class="ticks">
+          <li>Point-in-time static &amp; protocol security review of 1 MCP server repository at a single audited commit SHA.</li>
+          <li>Full 7-axis assessment with exact file/line evidence, severity rating, and CWE / OWASP LLM mapping.</li>
+          <li>Merge-ready unified remediation diffs or pull requests for every reported finding.</li>
+          <li>1 verification pass on the resulting remediation commit/PR within 14 calendar days of report delivery.</li>
+          <li>48-hour delivery window starting once payment and repository access are confirmed.</li>
+        </ul>
+      </article>
+      <article class="scope-card">
+        <h3 class="t-h3">Explicit Exclusions</h3>
+        <ul class="ticks">
+          <li><strong>B2B legal entities only</strong> (companies, startups, agencies, and organizations; not offered to individual consumers).</li>
+          <li><strong>Delivered as-is</strong> as a point-in-time technical review; does not constitute formal regulatory certification or a warranty against future changes.</li>
+          <li><strong>No recurring retainer or continuous SLA</strong>; ongoing monitoring, multi-repo programs, or live penetration testing against third-party infrastructure are out of scope.</li>
+          <li><strong>Single intake channel</strong>: checkout, VAT/company invoicing, and technical brief submission go strictly through the Stripe Payment Link.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="order" class="section" aria-labelledby="order-title">
+    <div class="section-head">
+      <h2 id="order-title" class="t-h2">Commission a 7-Axis MCP Security Review</h2>
+      <p>
+        Submit your company billing information and target repository through Stripe checkout. Review starts immediately upon repository access confirmation.
+      </p>
+    </div>
+    <div class="panel cta-panel">
+      <div class="cta-row">
+        <a class="btn" href={STRIPE_MCP_REVIEW_URL} rel="noopener noreferrer">Order Fixed-Price Audit (€490)</a>
+        <a class="link-quiet" href={sampleHref}>Review sample deliverable first</a>
+      </div>
+      <p class="cta-legal">{billingNotice}</p>
+    </div>
+  </section>
+</IsolatedAdvisory>

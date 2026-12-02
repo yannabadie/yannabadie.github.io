@@ -1,0 +1,74 @@
+---
+/**
+ * Standalone layout for isolated technical advisory pages.
+ * Deliberately decoupled from the main Upwork portfolio shell:
+ * - Emits <meta name="robots" content="noindex, nofollow, noarchive" />
+ * - No sitemap link, no Upwork navigation, no personal email/phone
+ * - Reuses the exact Archivo Variable + JetBrains Mono typography and palette
+ */
+import '../styles/global.css';
+import '../styles/audit-doc.css';
+import archivoUrl from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
+import monoUrl from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
+import { OWNER, href } from '../consts';
+import { STRIPE_MCP_REVIEW_URL } from '../config/b2b-mcp-review';
+
+interface Props {
+  title: string;
+  description: string;
+  tocLabel: string;
+  mastheadCtaLabel?: string;
+}
+
+const {
+  title,
+  description,
+  tocLabel,
+  mastheadCtaLabel = 'Order Review (€490)',
+} = Astro.props;
+
+const latin =
+  'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
+const fontFaces =
+  `@font-face{font-family:"Archivo Variable";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(${archivoUrl}) format("woff2");unicode-range:${latin}}` +
+  `@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(${monoUrl}) format("woff2");unicode-range:${latin}}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="author" content={OWNER} />
+    <meta name="theme-color" content="#F4F6F8" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFaces} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="masthead-name" href={href('/b2b/mcp-security-review/')}>{OWNER}</a>
+      <a class="btn btn-sm" href={STRIPE_MCP_REVIEW_URL} rel="noopener noreferrer">{mastheadCtaLabel}</a>
+    </header>
+    <div class="dossier">
+      <nav class="toc" aria-label={tocLabel}>
+        <slot name="toc" />
+      </nav>
+      <div class="content">
+        <main id="main" tabindex="-1">
+          <slot />
+        </main>
+        <footer class="advisory-footer">
+          <p class="t-small text-ink-2">
+            Point-in-time B2B security &amp; architecture review. Checkout and technical brief intake via Stripe only.
+          </p>
+          <p class="mt-1 t-small text-ink-2">No trackers. No cookies. Static HTML. &copy; 2026 {OWNER}</p>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

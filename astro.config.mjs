@@ -24,7 +24,13 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'always' },
-  integrations: [mdx(), sitemap({ customSitemaps: PRODUCT_SITEMAPS })],
+  integrations: [
+    mdx(),
+    sitemap({
+      customSitemaps: PRODUCT_SITEMAPS,
+      filter: (page) => !page.includes('/b2b/'),
+    }),
+  ],
   vite: { plugins: [tailwindcss()] },
   devToolbar: { enabled: false },
 });
