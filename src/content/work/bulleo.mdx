@@ -1,0 +1,63 @@
+---
+title: Bulleo
+slug: bulleo
+oneLiner: Static HTML, CSS and vanilla JavaScript storefront for a perinatal care institute in France, with live Stripe gift-voucher checkout, booking integration, Schema.org LocalBusiness markup, llms.txt and 29 Playwright E2E assertions.
+status: production
+statusLabel: Production
+year: 2026
+stack: [Static HTML/CSS/JS, Stripe Checkout, Schema.org JSON-LD, Apache .htaccess, llms.txt, Playwright]
+repo: https://github.com/yannabadie/BulleoSite
+repoTree: https://github.com/yannabadie/BulleoSite/tree/43cf04f798b6f69d8347c6292141fbfc551afe0e
+readmeSha: 43cf04f798b6f69d8347c6292141fbfc551afe0e
+demoOnHome: false
+order: 6
+lastPush: 2026-08-22
+summary:
+  before: "A static HTML, CSS and vanilla JavaScript storefront for a perinatal care institute in France, with live Stripe gift-voucher checkout, booking integration, Schema.org LocalBusiness markup, llms.txt and 29 Playwright E2E assertions."
+  after: ""
+---
+
+## The problem
+
+A small healthcare or wellness practice needs online booking, gift-voucher payments and local search visibility without operating a CMS that demands weekly security patches. <Src l="3" /> <Src l="34" /> Here the shared LAMP host also held a disabled legacy WordPress installation whose `wp-*` endpoints had to stay unreachable in production. <Src l="118" />
+
+## What I built
+
+The README and storefront are in French; client identifiers are omitted here.
+
+- A production storefront for a perinatal care institute in France, built in static HTML, CSS and vanilla JavaScript with <Mark l="34">no framework, no bundler and no build step</Mark>. <Src l="3" /> <Src l="23" />
+- Single-page catalogue (`index.html`), 8 service pages under `services/`, WebP imagery (`400w` variants) and modal logic in `assets/js/main.js`. <Src l="25" /> <Src l="40" /> <Src l="54-70" />
+- Live Stripe Checkout gift-voucher and booking intake flow paired with `localStorage` state handoff, `success.html` and Formspree delivery. <Src l="26-27" /> <Src l="101-107" />
+- Schema.org `HealthAndBeautyBusiness` and `LocalBusiness` metadata, Open Graph cards and `sitemap.xml` <Src l="130-133" />, plus a root [`llms.txt`](https://github.com/yannabadie/BulleoSite/blob/43cf04f798b6f69d8347c6292141fbfc551afe0e/llms.txt) index for AI assistants.
+
+## System as built
+
+<Flow
+  steps={[
+    { t: 'Visitor selects a care service', s: 'Select service', d: 'Picks gift voucher or booking for a chosen care package.', l: '101' },
+    { t: 'Intake form completed', s: 'Modal form', d: 'Collects contact details plus preferred slot or delivery address.', l: '102' },
+    { t: 'Draft saved in `localStorage`', s: 'Local state', d: 'Persists form data in the browser across the payment redirect.', l: '103' },
+    { t: 'Live Stripe Checkout redirect', s: 'Checkout', d: 'Redirects to Stripe Checkout with the matching `Price ID`.', l: '104' },
+    { t: 'Return to `success.html`', s: 'Return page', d: 'Submits the saved form payload automatically through Formspree.', l: '105-106' },
+    { t: 'Confirmation email sent', s: 'Confirmation', out: ['confirmed'], d: 'Sends an automated confirmation email to the buyer.', l: '107' },
+  ]}
+/>
+
+## How it is verified
+
+- Playwright end-to-end suite ([`.test-e2e.mjs`](https://github.com/yannabadie/BulleoSite/blob/43cf04f798b6f69d8347c6292141fbfc551afe0e/.test-e2e.mjs)): 29 assertions across desktop (`1280×800`) and mobile (`375×667`) covering category filters, gift-voucher modal chips, inline form validation, Stripe `Price ID` dispatch, mobile modal scrollability and zero unexpected JS console errors.
+- Apache `.htaccess` blocks `wp-config.php`, `wp-login.php`, `xmlrpc.php` and `wp-admin/` from the disabled WordPress tree, sets `X-Content-Type-Options`, `X-Frame-Options` and `X-XSS-Protection`, and enables GZIP and asset caching. <Src l="118-125" />
+- `robots.txt` blocks crawler indexing of legacy WordPress files and internal pages. <Src l="126" />
+
+## What this means for your project
+
+- Public-facing surfaces do not always need an application server: static HTML with hosted payment and form endpoints shrinks the attack surface while `.htaccess` locks down legacy paths on existing hosting. <Src l="34" /> <Src l="122-123" />
+- Shipping structured `Schema.org` metadata alongside a clean [`llms.txt`](https://github.com/yannabadie/BulleoSite/blob/43cf04f798b6f69d8347c6292141fbfc551afe0e/llms.txt) gives search engines and AI assistants verified service facts instead of scraped guesses, part of an **Agent or MCP build**.
+- Browser-level Playwright checks catch mobile scroll locks and payment wiring regressions before customers hit them, a practical follow-on to an **Architecture review**.
+
+## Status & limits
+
+- Production storefront delivered for an active perinatal care institute in France; client personal details and the live customer domain are omitted to keep the practice's live booking and payment channels separate.
+- Handed over; active development and monitoring have concluded. Last commit: <LastCommit />.
+- No GitHub Actions workflow runs in the repository: [`.test-e2e.mjs`](https://github.com/yannabadie/BulleoSite/blob/43cf04f798b6f69d8347c6292141fbfc551afe0e/.test-e2e.mjs) runs from the CLI with Node.js and Playwright, and static files deploy to `htdocs` over FTP/SSH. <Src l="111" />
+- Post-payment Formspree delivery triggers when the browser reaches `success.html`, not from a server-side webhook. <Src l="105-106" />

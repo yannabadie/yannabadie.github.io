@@ -15,6 +15,8 @@ const work = defineCollection({
     year: z.number().int().min(2020).max(2030),
     stack: z.array(z.string()).min(1).max(6),
     repo: z.url(),
+    /** Optional pinned tree URL when active code lives on a non-default branch/commit. */
+    repoTree: z.url().optional(),
     /** Commit the README was read at; source links are pinned to it. */
     readmeSha: z.string().regex(/^[0-9a-f]{40}$/),
     demo: z.url().optional(),

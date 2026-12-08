@@ -200,7 +200,7 @@ const service = {
   <section id="work" class="section" aria-labelledby="work-title">
     <div class="section-head">
       <h2 id="work-title" class="t-h2">Selected work</h2>
-      <p>5 public repositories. Highlighted claims link to the README line that makes them, every number comes from those READMEs, and each status says how far the project got.</p>
+      <p>{projects.length} public repositories. Highlighted claims link to the README line that makes them, every number is tied to its repository source, and each status says how far the project got.</p>
     </div>
     <ol class="work-list">
       {
@@ -231,7 +231,7 @@ const service = {
                 <a class="link-quiet" href={caseUrl}>
                   Read the case study<span class="sr-only-x"> on {d.title}</span>
                 </a>
-                <a class="link-quiet" href={d.repo}>
+                <a class="link-quiet" href={d.repoTree ?? d.repo}>
                   View the repo<span class="sr-only-x"> of {d.title} on GitHub</span>
                 </a>
                 {d.demo && d.demoOnHome && (

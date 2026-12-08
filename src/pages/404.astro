@@ -8,7 +8,7 @@ import { OWNER, ROLE, href } from '../consts';
 const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Dossier title={`Page not found: ${OWNER}`} description="This address is not part of the site. The home page and 5 case studies are." tocLabel="Site contents">
+<Dossier title={`Page not found: ${OWNER}`} description={`This address is not part of the site. The home page and ${projects.length} case studies are.`} tocLabel="Site contents">
   <Fragment slot="toc">
     <div>
       <a class="toc-name" href={href('/')}>{OWNER}</a>
@@ -22,7 +22,7 @@ const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.d
 
   <section class="case-head" aria-labelledby="nf-title">
     <h1 id="nf-title" class="t-h1">This page is not in the document.</h1>
-    <p class="t-lead case-lead">The link may be old or mistyped. Everything on this site is on the home page or in one of 5 case studies.</p>
+    <p class="t-lead case-lead">The link may be old or mistyped. Everything on this site is on the home page or in one of {projects.length} case studies.</p>
     <ul class="work-list nf-list">
       {
         projects.map((p) => (

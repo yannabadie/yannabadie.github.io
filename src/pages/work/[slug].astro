@@ -37,7 +37,7 @@ const jsonLd = [
     '@type': 'SoftwareSourceCode',
     name: d.title,
     description: d.oneLiner,
-    codeRepository: d.repo,
+    codeRepository: d.repoTree ?? d.repo,
     url: `${SITE}/work/${d.slug}/`,
     author: { '@type': 'Person', '@id': `${SITE}/#person`, name: OWNER },
     dateModified: d.lastPush.toISOString().slice(0, 10),
@@ -113,7 +113,7 @@ const jsonLd = [
     <section id="links" class="case-links" aria-labelledby="links-title">
       <h2 id="links-title" class="t-h2">Links</h2>
       <ul>
-        <li><a class="link-quiet" href={d.repo}>View the repo on GitHub</a></li>
+        <li><a class="link-quiet" href={d.repoTree ?? d.repo}>View the repo on GitHub</a></li>
         {d.demo && <li><a class="link-quiet" href={d.demo}>{d.demoLabel ?? 'Open the demo'}</a></li>}
         {d.video && <li><a class="link-quiet" href={d.video}>{d.videoLabel ?? 'Watch the video'}</a></li>}
         <li><a class="link-quiet" href={readmeAtCommit}>README at commit {shortSha}, as read for this page</a></li>
